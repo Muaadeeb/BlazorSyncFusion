@@ -216,6 +216,7 @@
 		}
 		connectors!.Add(connector);
 	}
+
 	private async Task HandleToolbarAction(ToolbarAction action)
 	{
 		switch (action)
@@ -240,11 +241,14 @@
 	{
 		if (isDispose) return;
 		// Invokes JS method to remove the loadIndicator
+		
 		if (jsRuntime != null)
 		{
 			await jsRuntime.InvokeVoidAsync("loadIndicator");
 		}
+
 		if (level > 12) return;
+
 		var connectors = diagram!.Connectors;
 		var connector = connectors![level - 1];
 		const int intervalDuration = 120;
@@ -253,11 +257,13 @@
 			connectorId == "connector6" ||
 			connectorId == "connector8" ||
 			connectorId == "connector11";
+
 		if (IsRejectedConnector(connector.ID!))
 		{
 			await StartWorkFlow(level + 1);
 			return;
 		}
+
 		while (!isDispose)
 		{
 			annotation.Style!.Fill = "#76F543";
@@ -279,6 +285,7 @@
 				await StartWorkFlow(level + 1);
 				return;
 			}
+
 			StateHasChanged();
 			await Task.Delay(intervalDuration);
 		}
